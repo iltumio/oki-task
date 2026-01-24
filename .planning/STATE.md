@@ -1,7 +1,7 @@
 # Project State: oki-task
 
 **Current Phase:** 2
-**Status:** Not Started
+**Status:** In Progress
 **Last Updated:** 2025-01-24
 
 ## Phase Progress
@@ -9,13 +9,13 @@
 | Phase | Status | Progress |
 |-------|--------|----------|
 | 1 - Setup & Installation | Complete | 100% |
-| 2 - Core Infrastructure | Pending | 0% |
+| 2 - Core Infrastructure | In Progress | 33% |
 | 3 - Platform Adapters | Pending | 0% |
 | 4 - Task Execution Engine | Pending | 0% |
 | 5 - Intelligence Layer | Pending | 0% |
 | 6 - Summary & Polish | Pending | 0% |
 
-**Overall:** ██░░░░░░░░ 17%
+**Overall:** ███░░░░░░░ 22%
 
 ## Project Reference
 
@@ -24,7 +24,7 @@ See: .planning/PROJECT.md
 **Core value:** Execute multiple small tasks without manual intervention while maintaining single-task quality
 
 **Current focus:** Phase 2 - Core Infrastructure
-- Task parser for markdown/YAML/JSON formats
+- Task parser for markdown/YAML/JSON formats (COMPLETE)
 - State persistence for crash recovery
 - Task preview before execution
 
@@ -33,8 +33,8 @@ See: .planning/PROJECT.md
 | Metric | Value |
 |--------|-------|
 | Phases completed | 1/6 |
-| Requirements delivered | 1/24 |
-| Plans executed | 1 |
+| Requirements delivered | 2/24 |
+| Plans executed | 2 |
 | Blockers encountered | 0 |
 
 ## Accumulated Context
@@ -46,6 +46,8 @@ See: .planning/PROJECT.md
 | Global + per-project install options | User requested flexibility | 1 |
 | MCP config always auto-configured | Required for tool functionality | 1 |
 | CLI flags for scripting | Non-interactive use case | 1 |
+| Sequential task IDs (task-1, task-2) | Simple, predictable ordering | 2 |
+| Default to markdown format | Most permissive for detection | 2 |
 
 ### Phase 1 Deliverables
 
@@ -56,9 +58,16 @@ See: .planning/PROJECT.md
 - MCP server configuration
 - Update detection with prompt
 
+### Phase 2 Deliverables (In Progress)
+
+- Task type system with Task, TaskState, ParseResult interfaces
+- Format detection by extension and content
+- Parsers for markdown (checkbox/list), YAML, JSON formats
+- Unified parseTaskFile entry point
+
 ### TODOs
 
-- [ ] None yet
+- [ ] None
 
 ### Blockers
 
@@ -66,16 +75,18 @@ None.
 
 ## Session Continuity
 
-**Last action:** Phase 1 complete
+**Last action:** Completed 02-01-PLAN.md (Task Parsing Foundation)
 
-**Next action:** `/gsd-plan-phase 2` to create execution plans for Core Infrastructure
+**Next action:** Execute 02-02-PLAN.md (State Persistence) or 02-03-PLAN.md (Task Preview)
 
 **Context for next session:**
-- Phase 1 installer is working
-- Files created: src/cli/, src/installer/, src/mcp/
-- Need to build task parser and state management next
+- Phase 2 Plan 01 complete: task parsing infrastructure built
+- Files created: src/tasks/types.ts, src/tasks/detect.ts, src/tasks/parsers/
+- Dependencies added: gray-matter, yaml
+- Ready for state persistence and task preview
 
 ---
 
 *State initialized: 2025-01-24*
 *Phase 1 completed: 2025-01-24*
+*Phase 2 Plan 01 completed: 2025-01-24*
