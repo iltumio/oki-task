@@ -40,6 +40,13 @@
 
 **Goal:** Users can parse and preview task lists with persistent state
 
+**Plans:** 3 plans
+
+Plans:
+- [x] 02-01-PLAN.md — Types, format detection, and parsers (markdown/YAML/JSON)
+- [x] 02-02-PLAN.md — State persistence and preview display
+- [x] 02-03-PLAN.md — CLI integration (file command and init command)
+
 **Requirements:**
 - INPUT-01: User can provide task list via markdown file (`/oki-task tasks.md`)
 - INPUT-02: User can paste task list interactively (`/oki-task init`)
@@ -188,7 +195,7 @@
 | Phase | Status | Progress |
 |-------|--------|----------|
 | 1 - Setup & Installation | Complete | 100% |
-| 2 - Core Infrastructure | Pending | 0% |
+| 2 - Core Infrastructure | Complete | 100% |
 | 3 - Platform Adapters | Pending | 0% |
 | 4 - Task Execution Engine | Pending | 0% |
 | 5 - Intelligence Layer | Pending | 0% |

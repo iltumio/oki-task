@@ -13,10 +13,10 @@ Requirements for initial release. Each maps to roadmap phases.
 
 ### Task Input
 
-- [ ] **INPUT-01**: User can provide task list via markdown file (`/oki-task tasks.md`)
-- [ ] **INPUT-02**: User can paste task list interactively (`/oki-task init`)
-- [ ] **INPUT-03**: User sees parsed tasks preview before execution begins
-- [ ] **INPUT-04**: Plugin accepts YAML or JSON structured task formats
+- [x] **INPUT-01**: User can provide task list via markdown file (`/oki-task tasks.md`)
+- [x] **INPUT-02**: User can paste task list interactively (`/oki-task init`)
+- [x] **INPUT-03**: User sees parsed tasks preview before execution begins
+- [x] **INPUT-04**: Plugin accepts YAML or JSON structured task formats
 
 ### Execution
 
@@ -93,10 +93,10 @@ Which phases cover which requirements. Updated during roadmap creation.
 | Requirement | Phase | Status |
 |-------------|-------|--------|
 | INSTALL-01 | Phase 1 | Complete |
-| INPUT-01 | Phase 2 | Pending |
-| INPUT-02 | Phase 2 | Pending |
-| INPUT-03 | Phase 2 | Pending |
-| INPUT-04 | Phase 2 | Pending |
+| INPUT-01 | Phase 2 | Complete |
+| INPUT-02 | Phase 2 | Complete |
+| INPUT-03 | Phase 2 | Complete |
+| INPUT-04 | Phase 2 | Complete |
 | EXEC-01 | Phase 4 | Pending |
 | EXEC-02 | Phase 4 | Pending |
 | EXEC-03 | Phase 4 | Pending |
