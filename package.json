@@ -5,12 +5,15 @@
   "type": "module",
   "main": "./dist/index.js",
   "bin": {
-    "oki-task": "./dist/cli/index.js"
+    "oki-task": "./dist/cli/index.js",
+    "oki-task-mcp": "./dist/mcp/server.js"
   },
   "scripts": {
     "build": "tsc",
     "dev": "tsx src/cli/index.ts",
-    "test": "vitest"
+    "test": "vitest",
+    "mcp": "node dist/mcp/server.js",
+    "mcp:dev": "tsx src/mcp/server.ts"
   },
   "keywords": [
     "claude-code",
