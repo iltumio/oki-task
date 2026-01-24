@@ -1,0 +1,40 @@
+{
+  "name": "oki-task",
+  "version": "0.1.0",
+  "description": "Batch task executor for AI coding assistants (Claude Code & Crush)",
+  "type": "module",
+  "main": "./dist/index.js",
+  "bin": {
+    "oki-task": "./dist/cli/index.js"
+  },
+  "scripts": {
+    "build": "tsc",
+    "dev": "tsx src/cli/index.ts",
+    "test": "vitest"
+  },
+  "keywords": [
+    "claude-code",
+    "crush",
+    "opencode",
+    "ai",
+    "task-automation",
+    "batch-execution"
+  ],
+  "author": "",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22"
+  },
+  "dependencies": {
+    "chalk": "^5.6.2",
+    "commander": "^14.0.2",
+    "prompts": "^2.4.2"
+  },
+  "devDependencies": {
+    "@types/node": "^25.0.10",
+    "@types/prompts": "^2.4.9",
+    "tsx": "^4.21.0",
+    "typescript": "^5.9.3",
+    "vitest": "^4.0.18"
+  }
+}
