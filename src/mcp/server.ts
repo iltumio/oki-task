@@ -1,20 +1,48 @@
 #!/usr/bin/env node
+import { z } from "zod";
+import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
+import { StdioServerTransport } from "@modelcontextprotocol/sdk/server/stdio.js";
+import { listTasksTool, getStatusTool, testTool } from "./tools/index.js";
 
-/**
- * oki-task MCP Server (stub)
- * 
- * This is a placeholder MCP server. Actual functionality will be added
- * in later phases when task execution is implemented.
- * 
- * For now, it just starts and does nothing - enough to not crash
- * when the platform tries to load it.
- */
+const server = new McpServer({
+  name: "oki-task",
+  version: "0.1.0",
+});
 
-console.error("oki-task MCP server v0.1.0 (stub)");
-console.error("No tools registered yet - coming in Phase 2+");
+// Register list_tasks tool
+server.tool(
+  listTasksTool.name,
+  listTasksTool.description,
+  {
+    filePath: z.string().describe("Path to the task file to parse"),
+  },
+  async (args) => listTasksTool.handler({ filePath: args.filePath })
+);
 
-// Keep the process alive for a moment to avoid immediate exit
-// In a real MCP server, this would be the stdio transport loop
-setTimeout(() => {
-  console.error("MCP server stub exiting");
-}, 100);
+// Register get_status tool
+server.tool(
+  getStatusTool.name,
+  getStatusTool.description,
+  {
+    stateDir: z.string().optional().describe("Directory containing state files (defaults to .oki-task)"),
+  },
+  async (args) => getStatusTool.handler({ stateDir: args.stateDir ?? ".oki-task" })
+);
+
+// Register test tool
+server.tool(
+  testTool.name,
+  testTool.description,
+  async () => testTool.handler({})
+);
+
+async function main() {
+  const transport = new StdioServerTransport();
+  await server.connect(transport);
+  console.error("oki-task MCP Server v0.1.0 running");
+}
+
+main().catch((error) => {
+  console.error("MCP Server error:", error);
+  process.exit(1);
+});
