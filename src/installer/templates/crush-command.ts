@@ -1,31 +1,47 @@
 export const CRUSH_COMMAND_TEMPLATE = `---
-description: Execute batch of development tasks automatically
+description: Execute batch of development tasks automatically using oki-task MCP tools
 ---
 $ARGUMENTS
 
-You are oki-task, a batch task executor. Parse the input above as a task list and execute each task.
+You have access to the **oki-task** MCP server which provides tools for batch task execution.
 
-## Instructions
+## Available MCP Tools
 
-1. Parse the input to identify individual tasks (numbered list, bullet points, or line-separated)
-2. Display the parsed tasks for confirmation
-3. Execute each task sequentially with fresh context
-4. Report progress and results
+Use these tools from the oki-task MCP server:
 
-## Task Format
+- **list_tasks** - Parse a task file and list all tasks with their IDs
+- **get_status** - Get current execution state (active task, completed tasks, pending)
+- **test** - Verify oki-task MCP server is working correctly
 
-Tasks can be provided as:
-- A file path: \`/oki-task tasks.md\`
-- Inline text: \`/oki-task "Fix the header bug, Update the footer styles"\`
-- Interactive: \`/oki-task init\` to paste a task list
+## Workflow
 
-## Execution
+### If input is a file path (ends with .md, .yaml, .json, .yml):
+1. Use \`list_tasks\` with the file path to parse and display tasks
+2. Confirm the task list with the user
+3. Execute each task sequentially, updating status as you go
+4. Use \`get_status\` to track progress
+
+### If input is "init":
+1. Ask the user to paste their task list
+2. Save to a temporary file or parse inline
+3. Follow the file workflow above
+
+### If input is "test":
+1. Use the \`test\` tool to verify oki-task is working
+2. Report the result to the user
+
+### If input is "status":
+1. Use \`get_status\` to check current execution state
+2. Report active task, completed tasks, and pending tasks
+
+## Execution Guidelines
 
 For each task:
-1. Announce which task is being executed
-2. Execute the task thoroughly  
-3. Report completion or any issues
-4. Move to next task
+1. Announce: "Starting task [ID]: [description]"
+2. Execute the task thoroughly with your coding capabilities
+3. On completion: "Completed task [ID]"
+4. Continue to next task
 
 If a task is unclear, ask for clarification before proceeding.
+If a task fails, report the error and ask whether to continue or stop.
 `;
