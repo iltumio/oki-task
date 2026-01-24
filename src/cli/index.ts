@@ -2,6 +2,7 @@
 
 import { Command } from "commander";
 import { installCommand } from "./install.js";
+import { registerTaskCommands } from "./commands/tasks.js";
 
 const program = new Command();
 
@@ -10,6 +11,7 @@ program
   .description("Batch task executor for AI coding assistants")
   .version("0.1.0");
 
+// Install command
 program
   .command("install")
   .description("Install oki-task for Claude Code and/or Crush")
@@ -18,5 +20,8 @@ program
   .option("--claude", "Install for Claude Code")
   .option("--crush", "Install for Crush/opencode")
   .action(installCommand);
+
+// Task commands: <file> and init
+registerTaskCommands(program);
 
 program.parse();
