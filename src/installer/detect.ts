@@ -31,7 +31,10 @@ export async function detectExisting(
         const { readFile } = await import("fs/promises");
         const content = await readFile(mcpPath, "utf-8");
         const parsed = JSON.parse(content);
-        if (parsed.mcpServers?.["oki-task"]) {
+        // Claude uses mcpServers, opencode uses mcp at root level
+        const hasOkiTask =
+          parsed.mcpServers?.["oki-task"] || parsed.mcp?.["oki-task"];
+        if (hasOkiTask) {
           mcpConfigs.push(mcpPath);
         }
       } catch {

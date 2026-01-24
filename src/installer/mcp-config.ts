@@ -5,21 +5,22 @@ import type { Platform, InstallConfig } from "../cli/types.js";
 
 /**
  * MCP server configuration for Claude Code
- * Claude uses mcpServers at root level, no type field needed
+ * Claude uses mcpServers at root level with type: "stdio"
  */
 interface ClaudeMcpServerConfig {
+  type: "stdio";
   command: string;
   args: string[];
 }
 
 /**
- * MCP server configuration for Crush
- * Crush requires type: "stdio" field
+ * MCP server configuration for opencode
+ * opencode uses type: "local" with command as array
  */
-interface CrushMcpServerConfig {
-  type: "stdio";
-  command: string;
-  args: string[];
+interface OpencodeMcpServerConfig {
+  type: "local";
+  command: string[];
+  enabled?: boolean;
 }
 
 /**
@@ -31,26 +32,25 @@ interface ClaudeConfig {
 }
 
 /**
- * Crush config structure: { mcp: { mcpServers: { ... } } }
+ * opencode config structure: { mcp: { "server-name": { type, command, enabled } } }
  */
-interface CrushConfig {
-  mcp?: {
-    mcpServers?: Record<string, CrushMcpServerConfig>;
-  };
+interface OpencodeConfig {
+  mcp?: Record<string, OpencodeMcpServerConfig>;
   [key: string]: unknown;
 }
 
-type McpConfig = ClaudeConfig | CrushConfig;
+type McpConfig = ClaudeConfig | OpencodeConfig;
 
 const OKI_TASK_CLAUDE_CONFIG: ClaudeMcpServerConfig = {
+  type: "stdio",
   command: "npx",
   args: ["-y", "oki-task-mcp"],
 };
 
-const OKI_TASK_CRUSH_CONFIG: CrushMcpServerConfig = {
-  type: "stdio",
-  command: "npx",
-  args: ["-y", "oki-task-mcp"],
+const OKI_TASK_OPENCODE_CONFIG: OpencodeMcpServerConfig = {
+  type: "local",
+  command: ["npx", "-y", "oki-task-mcp"],
+  enabled: true,
 };
 
 async function readConfigFile(path: string): Promise<McpConfig> {
@@ -74,13 +74,12 @@ function configureClaudeMcp(config: ClaudeConfig): ClaudeConfig {
 }
 
 /**
- * Configure MCP for Crush
- * Config structure: { mcp: { mcpServers: { "oki-task": { type, command, args } } } }
+ * Configure MCP for opencode
+ * Config structure: { mcp: { "oki-task": { type: "local", command: [...], enabled: true } } }
  */
-function configureCrushMcp(config: CrushConfig): CrushConfig {
+function configureOpencodeMcp(config: OpencodeConfig): OpencodeConfig {
   config.mcp = config.mcp || {};
-  config.mcp.mcpServers = config.mcp.mcpServers || {};
-  config.mcp.mcpServers["oki-task"] = OKI_TASK_CRUSH_CONFIG;
+  config.mcp["oki-task"] = OKI_TASK_OPENCODE_CONFIG;
   return config;
 }
 
@@ -100,7 +99,7 @@ export async function configureMcp(
   if (platform === "claude") {
     updatedConfig = configureClaudeMcp(config as ClaudeConfig);
   } else {
-    updatedConfig = configureCrushMcp(config as CrushConfig);
+    updatedConfig = configureOpencodeMcp(config as OpencodeConfig);
   }
 
   // Write back

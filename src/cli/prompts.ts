@@ -8,7 +8,7 @@ export async function promptScope(): Promise<InstallScope> {
     message: "Install scope:",
     choices: [
       { title: "Global (~/.config)", description: "Available in all projects", value: "global" },
-      { title: "Per-project (.claude/.crush)", description: "This project only", value: "local" },
+      { title: "Per-project (.claude/.opencode)", description: "This project only", value: "local" },
     ],
   });
 
@@ -26,7 +26,7 @@ export async function promptPlatforms(): Promise<Platform[]> {
     message: "Install for which platforms?",
     choices: [
       { title: "Claude Code", value: "claude", selected: true },
-      { title: "Crush/opencode", value: "crush", selected: true },
+      { title: "opencode", value: "opencode", selected: true },
     ],
     min: 1,
     hint: "- Space to select. Enter to submit",
@@ -54,7 +54,7 @@ export async function getInstallConfig(options: {
   global?: boolean;
   local?: boolean;
   claude?: boolean;
-  crush?: boolean;
+  opencode?: boolean;
 }): Promise<InstallConfig> {
   // Determine scope
   let scope: InstallScope;
@@ -68,10 +68,10 @@ export async function getInstallConfig(options: {
 
   // Determine platforms
   let platforms: Platform[];
-  if (options.claude || options.crush) {
+  if (options.claude || options.opencode) {
     platforms = [];
     if (options.claude) platforms.push("claude");
-    if (options.crush) platforms.push("crush");
+    if (options.opencode) platforms.push("opencode");
   } else {
     platforms = await promptPlatforms();
   }

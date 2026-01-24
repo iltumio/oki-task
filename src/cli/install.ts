@@ -6,7 +6,7 @@ export interface InstallOptions {
   global?: boolean;
   local?: boolean;
   claude?: boolean;
-  crush?: boolean;
+  opencode?: boolean;
 }
 
 export async function installCommand(options: InstallOptions): Promise<void> {

@@ -1,5 +1,5 @@
 export interface InstallResult {
-  platform: "claude" | "crush";
+  platform: "claude" | "opencode";
   commandFile: {
     path: string;
     created: boolean;

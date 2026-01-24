@@ -7,7 +7,7 @@ import type { InstallConfig, Platform } from "../cli/types.js";
 
 const PLATFORM_NAMES: Record<Platform, string> = {
   claude: "Claude Code",
-  crush: "Crush",
+  opencode: "opencode",
 };
 
 export async function install(config: InstallConfig): Promise<boolean> {
@@ -53,7 +53,7 @@ export async function install(config: InstallConfig): Promise<boolean> {
   // Success message
   console.log(chalk.bold.green("Done!"));
   console.log(
-    chalk.dim(`Run ${chalk.cyan("/oki-task")} in Claude Code or Crush.\n`)
+    chalk.dim(`Run ${chalk.cyan("/oki-task")} in Claude Code or opencode.\n`)
   );
 
   return true;

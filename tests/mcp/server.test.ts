@@ -107,7 +107,7 @@ describe("MCP Tools Integration", () => {
       const data = JSON.parse(result.content[0].text);
 
       expect(data.status).toBe("no_state");
-      expect(data.message).toBe("No execution state found");
+      expect(data.message).toContain("No execution state found");
     });
 
     it("returns state when state file exists", async () => {
@@ -119,7 +119,7 @@ describe("MCP Tools Integration", () => {
         "test-tasks.md",
         "markdown",
         testContent,
-        [{ id: "task-1", title: "Test task", status: "pending" }]
+        [{ id: "task-1", title: "Test task", status: "pending", order: 1 }]
       );
       await saveState(stateDir, initialState);
 
@@ -131,8 +131,10 @@ describe("MCP Tools Integration", () => {
       expect(result.content).toHaveLength(1);
       const data = JSON.parse(result.content[0].text);
 
-      expect(data.source.file).toBe("test-tasks.md");
-      expect(data.source.format).toBe("markdown");
+      // New get_status format
+      expect(data.executionStatus).toBe("not_started");
+      expect(data.progress.total).toBe(1);
+      expect(data.progress.pending).toBe(1);
       expect(data.tasks).toHaveLength(1);
       expect(data.tasks[0].title).toBe("Test task");
     });

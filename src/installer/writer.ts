@@ -1,14 +1,14 @@
 import { mkdir, writeFile } from "fs/promises";
 import { dirname } from "path";
 import { CLAUDE_COMMAND_TEMPLATE } from "./templates/claude-command.js";
-import { CRUSH_COMMAND_TEMPLATE } from "./templates/crush-command.js";
+import { OPENCODE_COMMAND_TEMPLATE } from "./templates/opencode-command.js";
 import { getCommandPath } from "./config.js";
 import type { Platform } from "../cli/types.js";
 import type { InstallConfig } from "../cli/types.js";
 
 const TEMPLATES: Record<Platform, string> = {
   claude: CLAUDE_COMMAND_TEMPLATE,
-  crush: CRUSH_COMMAND_TEMPLATE,
+  opencode: OPENCODE_COMMAND_TEMPLATE,
 };
 
 export async function writeCommandFile(

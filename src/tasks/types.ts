@@ -10,6 +10,8 @@ export interface Task {
   startedAt?: string;
   completedAt?: string;
   error?: string;
+  retriable?: boolean;
+  skipReason?: string;
   metadata?: Record<string, unknown>;
 }
 
@@ -17,6 +19,13 @@ export interface ParseResult {
   tasks: Task[];
   metadata: Record<string, unknown>;
   warnings: string[];
+}
+
+export interface Checkpoint {
+  taskId: string;
+  stashRef: string;
+  hadChanges: boolean;
+  createdAt: string;
 }
 
 export interface TaskState {
@@ -33,6 +42,7 @@ export interface TaskState {
     completedAt?: string;
     currentTaskIndex?: number;
   };
+  checkpoint?: Checkpoint;
 }
 
 export interface ValidationResult {
