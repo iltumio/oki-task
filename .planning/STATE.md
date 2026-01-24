@@ -9,13 +9,13 @@
 | Phase | Status | Progress |
 |-------|--------|----------|
 | 1 - Setup & Installation | Complete | 100% |
-| 2 - Core Infrastructure | In Progress | 33% |
+| 2 - Core Infrastructure | In Progress | 67% |
 | 3 - Platform Adapters | Pending | 0% |
 | 4 - Task Execution Engine | Pending | 0% |
 | 5 - Intelligence Layer | Pending | 0% |
 | 6 - Summary & Polish | Pending | 0% |
 
-**Overall:** ███░░░░░░░ 22%
+**Overall:** ████░░░░░░ 33%
 
 ## Project Reference
 
@@ -25,16 +25,17 @@ See: .planning/PROJECT.md
 
 **Current focus:** Phase 2 - Core Infrastructure
 - Task parser for markdown/YAML/JSON formats (COMPLETE)
-- State persistence for crash recovery
-- Task preview before execution
+- State persistence for crash recovery (COMPLETE)
+- Task preview before execution (COMPLETE)
+- CLI integration (pending)
 
 ## Performance Metrics
 
 | Metric | Value |
 |--------|-------|
 | Phases completed | 1/6 |
-| Requirements delivered | 2/24 |
-| Plans executed | 2 |
+| Requirements delivered | 4/24 |
+| Plans executed | 3 |
 | Blockers encountered | 0 |
 
 ## Accumulated Context
@@ -48,6 +49,7 @@ See: .planning/PROJECT.md
 | CLI flags for scripting | Non-interactive use case | 1 |
 | Sequential task IDs (task-1, task-2) | Simple, predictable ordering | 2 |
 | Default to markdown format | Most permissive for detection | 2 |
+| Atomic writes (temp+rename) | Crash recovery for state persistence | 2 |
 
 ### Phase 1 Deliverables
 
@@ -64,6 +66,9 @@ See: .planning/PROJECT.md
 - Format detection by extension and content
 - Parsers for markdown (checkbox/list), YAML, JSON formats
 - Unified parseTaskFile entry point
+- State persistence with atomic writes (.oki-task/state.json)
+- Task validator with errors/warnings
+- Colored console preview display
 
 ### TODOs
 
@@ -75,18 +80,19 @@ None.
 
 ## Session Continuity
 
-**Last action:** Completed 02-01-PLAN.md (Task Parsing Foundation)
+**Last action:** Completed 02-02-PLAN.md (State Persistence)
 
-**Next action:** Execute 02-02-PLAN.md (State Persistence) or 02-03-PLAN.md (Task Preview)
+**Next action:** Execute 02-03-PLAN.md (CLI Integration)
 
 **Context for next session:**
-- Phase 2 Plan 01 complete: task parsing infrastructure built
-- Files created: src/tasks/types.ts, src/tasks/detect.ts, src/tasks/parsers/
-- Dependencies added: gray-matter, yaml
-- Ready for state persistence and task preview
+- Phase 2 Plans 01 & 02 complete: task parsing and state infrastructure built
+- Files created: src/tasks/types.ts, detect.ts, parsers/, state.ts, validate.ts, preview.ts
+- Dependencies: gray-matter, yaml
+- Ready for CLI integration (02-03)
 
 ---
 
 *State initialized: 2025-01-24*
 *Phase 1 completed: 2025-01-24*
 *Phase 2 Plan 01 completed: 2025-01-24*
+*Phase 2 Plan 02 completed: 2025-01-24*
