@@ -9,7 +9,7 @@ Requirements for initial release. Each maps to roadmap phases.
 
 ### Installation
 
-- [ ] **INSTALL-01**: User can run installer CLI to set up oki-task on Claude Code and/or Crush
+- [x] **INSTALL-01**: User can run installer CLI to set up oki-task on Claude Code and/or Crush
 
 ### Task Input
 
@@ -92,7 +92,7 @@ Which phases cover which requirements. Updated during roadmap creation.
 
 | Requirement | Phase | Status |
 |-------------|-------|--------|
-| INSTALL-01 | Phase 1 | Pending |
+| INSTALL-01 | Phase 1 | Complete |
 | INPUT-01 | Phase 2 | Pending |
 | INPUT-02 | Phase 2 | Pending |
 | INPUT-03 | Phase 2 | Pending |
