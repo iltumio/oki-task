@@ -10,12 +10,12 @@
 |-------|--------|----------|
 | 1 - Setup & Installation | Complete | 100% |
 | 2 - Core Infrastructure | Complete | 100% |
-| 3 - Platform Adapters | In Progress | 33% |
+| 3 - Platform Adapters | In Progress | 67% |
 | 4 - Task Execution Engine | Pending | 0% |
 | 5 - Intelligence Layer | Pending | 0% |
 | 6 - Summary & Polish | Pending | 0% |
 
-**Overall:** ██████░░░░ 45%
+**Overall:** ███████░░░ 55%
 
 ## Project Reference
 
@@ -25,8 +25,8 @@ See: .planning/PROJECT.md
 
 **Current focus:** Phase 3 - Platform Adapters
 - MCP server with stdio transport (COMPLETE)
-- Claude Code adapter (PENDING)
-- Crush adapter (PENDING)
+- Slash commands & MCP config (COMPLETE)
+- Installer integration (PENDING)
 
 ## Performance Metrics
 
@@ -34,7 +34,7 @@ See: .planning/PROJECT.md
 |--------|-------|
 | Phases completed | 2/6 |
 | Requirements delivered | 10/24 |
-| Plans executed | 6 |
+| Plans executed | 7 |
 | Blockers encountered | 0 |
 
 ## Accumulated Context
@@ -51,6 +51,8 @@ See: .planning/PROJECT.md
 | Atomic writes (temp+rename) | Crash recovery for state persistence | 2 |
 | Barrel export for tasks module | Clean public API, single import point | 2 |
 | Zod raw shapes for MCP tools | MCP SDK requires ZodRawShapeCompat | 3 |
+| Identical templates for platform parity | PLAT-04 requirement | 3 |
+| Platform-specific MCP config structures | Claude uses mcpServers, Crush uses mcp.mcpServers | 3 |
 
 ### Phase 1 Deliverables
 
@@ -80,11 +82,13 @@ See: .planning/PROJECT.md
 - MCP server with stdio transport (COMPLETE)
 - list_tasks, get_status, test tools (COMPLETE)
 - @modelcontextprotocol/sdk and zod dependencies (COMPLETE)
+- Slash command templates with MCP tool instructions (COMPLETE)
+- Platform-specific MCP configuration (COMPLETE)
 
 ### TODOs
 
-- [ ] Complete 03-02 Claude Code adapter
-- [ ] Complete 03-03 Crush adapter
+- [x] Complete 03-02 Slash Commands & MCP Config
+- [ ] Complete 03-03 Installer Integration
 
 ### Blockers
 
@@ -92,15 +96,15 @@ None.
 
 ## Session Continuity
 
-**Last action:** Completed 03-01-PLAN.md (MCP Server Implementation)
+**Last action:** Completed 03-02-PLAN.md (Slash Commands & MCP Config)
 
-**Next action:** Execute 03-02 Claude Code adapter
+**Next action:** Execute 03-03 Installer Integration
 
 **Context for next session:**
-- Phase 3 Plan 01 complete: MCP server with tools
-- Files created: src/mcp/server.ts, src/mcp/tools/*.ts
-- Server starts with `node dist/mcp/server.js`
-- Ready for platform-specific adapters
+- Phase 3 Plan 02 complete: Slash commands and MCP config
+- Templates now use MCP tools: list_tasks, get_status, test
+- Platform-specific MCP configs: Claude vs Crush structures
+- Ready for installer integration
 
 ---
 
@@ -110,3 +114,4 @@ None.
 *Phase 2 Plan 02 completed: 2025-01-24*
 *Phase 2 Plan 03 completed: 2025-01-24*
 *Phase 3 Plan 01 completed: 2026-01-24*
+*Phase 3 Plan 02 completed: 2026-01-24*
