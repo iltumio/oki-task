@@ -1,0 +1,7 @@
+tasks:
+  - title: Configure environment
+    status: pending
+  - title: Install dependencies
+    status: pending
+  - title: Run tests
+    status: completed

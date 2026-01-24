@@ -1,0 +1,6 @@
+{
+  "tasks": [
+    { "title": "Task from JSON", "status": "pending" },
+    { "title": "Another JSON task", "status": "pending" }
+  ]
+}
