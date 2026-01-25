@@ -44,10 +44,14 @@ Requirements for initial release. Each maps to roadmap phases.
 
 ### Platform Support
 
-- [ ] **PLAT-01**: Plugin works on Claude Code
-- [ ] **PLAT-02**: Plugin works on Crush/opencode
-- [ ] **PLAT-03**: Shared core with thin platform adapters
-- [ ] **PLAT-04**: Same slash commands on both platforms
+- [x] **PLAT-01**: Plugin works on Claude Code
+- [x] **PLAT-02**: Plugin works on Crush/opencode
+- [x] **PLAT-03**: Shared core with thin platform adapters
+- [x] **PLAT-04**: Same slash commands on both platforms
+
+### Publishing
+
+- [ ] **PUBLISH-01**: Package can be published to npm registry via CLI command
 
 ## v2 Requirements
 
@@ -97,29 +101,30 @@ Which phases cover which requirements. Updated during roadmap creation.
 | INPUT-02 | Phase 2 | Complete |
 | INPUT-03 | Phase 2 | Complete |
 | INPUT-04 | Phase 2 | Complete |
-| EXEC-01 | Phase 4 | Pending |
-| EXEC-02 | Phase 4 | Pending |
-| EXEC-03 | Phase 4 | Pending |
-| EXEC-04 | Phase 4 | Pending |
-| EXEC-05 | Phase 5 | Pending |
-| EXEC-06 | Phase 5 | Pending |
-| EXEC-07 | Phase 4 | Pending |
-| ERR-01 | Phase 4 | Pending |
-| ERR-02 | Phase 4 | Pending |
-| ERR-03 | Phase 4 | Pending |
-| ERR-04 | Phase 4 | Pending |
-| UX-01 | Phase 6 | Pending |
-| UX-02 | Phase 5 | Pending |
-| UX-03 | Phase 5 | Pending |
-| UX-04 | Phase 5 | Pending |
-| PLAT-01 | Phase 3 | Pending |
-| PLAT-02 | Phase 3 | Pending |
-| PLAT-03 | Phase 3 | Pending |
-| PLAT-04 | Phase 3 | Pending |
+| EXEC-01 | Phase 4 | Complete |
+| EXEC-02 | Phase 4 | Complete |
+| EXEC-03 | Phase 4 | Complete |
+| EXEC-04 | Phase 4 | Complete |
+| EXEC-05 | Phase 5 | Complete |
+| EXEC-06 | Phase 5 | Complete |
+| EXEC-07 | Phase 4 | Complete |
+| ERR-01 | Phase 4 | Complete |
+| ERR-02 | Phase 4 | Complete |
+| ERR-03 | Phase 4 | Complete |
+| ERR-04 | Phase 4 | Complete |
+| UX-01 | Phase 6 | Complete |
+| UX-02 | Phase 5 | Complete |
+| UX-03 | Phase 5 | Complete |
+| UX-04 | Phase 5 | Complete |
+| PLAT-01 | Phase 3 | Complete |
+| PLAT-02 | Phase 3 | Complete |
+| PLAT-03 | Phase 3 | Complete |
+| PLAT-04 | Phase 3 | Complete |
+| PUBLISH-01 | Phase 7 | Pending |
 
 **Coverage:**
-- v1 requirements: 24 total
-- Mapped to phases: 24
+- v1 requirements: 25 total
+- Mapped to phases: 25
 - Unmapped: 0 ✓
 
 ---

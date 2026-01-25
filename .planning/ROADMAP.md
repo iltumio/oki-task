@@ -1,8 +1,8 @@
 # Roadmap: oki-task
 
 **Created:** 2025-01-24
-**Phases:** 6
-**Requirements:** 24 mapped
+**Phases:** 7
+**Requirements:** 25 mapped
 
 ## Overview
 
@@ -14,6 +14,7 @@
 | 4 | Task Execution Engine | Tasks execute sequentially with fresh context and surgical rollback | EXEC-01, EXEC-02, EXEC-03, EXEC-04, EXEC-07, ERR-01, ERR-02, ERR-03, ERR-04 | 5 |
 | 5 | Intelligence Layer | Related tasks are grouped and unclear tasks trigger stop-and-ask | EXEC-05, EXEC-06, UX-02, UX-03, UX-04 | 4 |
 | 6 | Summary & Polish | Users receive clear summary and have confident completion experience | UX-01 | 3 |
+| 7 | Publishing Pipeline | Package is published to npm with automated quality gates | PUBLISH-01 | 3 |
 
 ---
 
@@ -153,6 +154,28 @@ Plans:
 
 ---
 
+### Phase 7: Publishing Pipeline
+
+**Goal:** Package is published to npm with automated quality gates
+
+**Plans:** (created by /gsd-plan-phase)
+
+Plans:
+- [ ] TBD — Planning in progress
+
+**Requirements:**
+- PUBLISH-01: Package can be published to npm registry via CLI command
+
+**Success Criteria:**
+1. `npm publish` succeeds and package is available on npmjs.com
+2. Pre-publish checks run (build, test, lint) before any publish
+3. Version is bumped appropriately (patch/minor/major)
+4. Package includes only necessary files (dist, README, LICENSE)
+
+**Dependencies:** Phase 6 (package should be feature-complete before publishing)
+
+---
+
 ## Requirement Coverage
 
 | Category | Requirements | Phase |
@@ -165,8 +188,9 @@ Plans:
 | Execution (Intelligence) | EXEC-05, EXEC-06 | Phase 5 |
 | User Interaction (Q&A) | UX-02, UX-03, UX-04 | Phase 5 |
 | User Interaction (Summary) | UX-01 | Phase 6 |
+| Publishing | PUBLISH-01 | Phase 7 |
 
-**Validation:** All 24 requirements mapped ✓
+**Validation:** All 25 requirements mapped ✓
 
 | Requirement | Phase |
 |-------------|-------|
@@ -194,6 +218,7 @@ Plans:
 | PLAT-02 | Phase 3 |
 | PLAT-03 | Phase 3 |
 | PLAT-04 | Phase 3 |
+| PUBLISH-01 | Phase 7 |
 
 ---
 
@@ -203,10 +228,11 @@ Plans:
 |-------|--------|----------|
 | 1 - Setup & Installation | Complete | 100% |
 | 2 - Core Infrastructure | Complete | 100% |
-| 3 - Platform Adapters | Pending | 0% |
-| 4 - Task Execution Engine | Pending | 0% |
-| 5 - Intelligence Layer | Pending | 0% |
-| 6 - Summary & Polish | Pending | 0% |
+| 3 - Platform Adapters | Complete | 100% |
+| 4 - Task Execution Engine | Complete | 100% |
+| 5 - Intelligence Layer | Complete | 100% |
+| 6 - Summary & Polish | Complete | 100% |
+| 7 - Publishing Pipeline | Pending | 0% |
 
 ---
 

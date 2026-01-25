@@ -3,45 +3,33 @@
 
 Output docs/demo.gif
 
-Set Shell "zsh"
-Set FontSize 14
+Set Shell "bash"
+Set FontSize 16
 Set Width 800
-Set Height 500
+Set Height 450
 Set Theme "Catppuccin Mocha"
 Set Padding 20
 
-# Title
-Type "# oki-task - Batch Task Executor for AI Assistants"
-Enter
-Sleep 1s
-
-# Clear and start
-Type "clear"
-Enter
 Sleep 500ms
 
 # Show install command
-Type "# Install oki-task"
-Enter
-Sleep 500ms
 Type "npx oki-task install --help"
 Enter
-Sleep 2s
+Sleep 3s
 
 # Clear
+Hide
 Type "clear"
 Enter
+Show
 Sleep 500ms
 
 # Create a task file
-Type "# Create a task file"
-Enter
-Sleep 500ms
 Type "cat > tasks.md << 'EOF'"
 Enter
 Type "- [ ] Create user authentication module"
 Enter
-Type "- [ ] Add password validation"
+Type "- [ ] Add password validation"  
 Enter
 Type "- [ ] Implement JWT token generation"
 Enter
@@ -57,43 +45,47 @@ Enter
 Sleep 2s
 
 # Clear
+Hide
 Type "clear"
 Enter
+Show
 Sleep 500ms
 
-# Show what happens with AI
-Type "# Now ask your AI assistant:"
+# Show the prompt to AI
+Type "echo 'Now tell your AI assistant:'"
 Enter
 Sleep 500ms
-Type 'echo "Load tasks from tasks.md and execute them"'
+Type "echo ''"
 Enter
-Sleep 1s
-
-# Show features
-Type ""
-Enter
-Type "# oki-task will:"
-Enter
-Sleep 300ms
-Type "echo '  - Parse and group related tasks'"
-Enter
-Sleep 300ms
-Type "echo '  - Create git checkpoints for rollback'"
-Enter
-Sleep 300ms
-Type "echo '  - Share context between related tasks'"
-Enter
-Sleep 300ms
-Type "echo '  - Ask for clarification when needed'"
-Enter
-Sleep 300ms
-Type "echo '  - Provide a summary when done'"
+Type "echo '  Load tasks from tasks.md and execute them'"
 Enter
 Sleep 2s
 
-# End
-Type ""
+# Clear  
+Hide
+Type "clear"
 Enter
-Type "# Learn more: github.com/stefanodecillis/oki-task"
+Show
+Sleep 500ms
+
+# Show features
+Type "echo 'oki-task provides:'"
+Enter
+Sleep 300ms
+Type "echo ''"
+Enter
+Type "echo '  - Automatic task grouping'"
+Enter
+Sleep 400ms
+Type "echo '  - Git checkpoints for rollback'"
+Enter
+Sleep 400ms
+Type "echo '  - Context sharing between tasks'"
+Enter
+Sleep 400ms
+Type "echo '  - Persistent clarifications'"
+Enter
+Sleep 400ms
+Type "echo '  - Comprehensive summaries'"
 Enter
 Sleep 2s
