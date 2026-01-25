@@ -158,10 +158,10 @@ Plans:
 
 **Goal:** Package is published to npm with automated quality gates
 
-**Plans:** (created by /gsd-plan-phase)
+**Plans:** 1 plan
 
 Plans:
-- [ ] TBD — Planning in progress
+- [ ] 07-01-PLAN.md — Enhance version scripts and publish to npm
 
 **Requirements:**
 - PUBLISH-01: Package can be published to npm registry via CLI command

@@ -12,8 +12,6 @@
 
 *Transform your AI assistant into a methodical task executor with git safety nets, context sharing, and persistent clarifications.*
 
-<img src="https://raw.githubusercontent.com/stefanodecillis/oki-task/main/docs/demo.gif" alt="oki-task demo" width="600">
-
 [Installation](#installation) · [Quick Start](#quick-start) · [Features](#features) · [Task Formats](#task-formats) · [MCP Tools](#mcp-tools-reference)
 
 </div>
