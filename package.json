@@ -1,30 +1,50 @@
 {
   "name": "oki-task",
   "version": "0.1.0",
-  "description": "Batch task executor for AI coding assistants (Claude Code & Crush)",
+  "description": "Batch task executor for AI coding assistants with git checkpoints, context sharing, and persistent clarifications",
   "type": "module",
   "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
   "bin": {
     "oki-task": "./dist/cli/index.js",
     "oki-task-mcp": "./dist/mcp/server.js"
   },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
   "scripts": {
     "build": "tsc",
     "dev": "tsx src/cli/index.ts",
-    "test": "vitest",
+    "test": "vitest run",
+    "test:watch": "vitest",
     "mcp": "node dist/mcp/server.js",
-    "mcp:dev": "tsx src/mcp/server.ts"
+    "mcp:dev": "tsx src/mcp/server.ts",
+    "prepublishOnly": "npm run build && npm run test"
   },
   "keywords": [
+    "mcp",
+    "model-context-protocol",
     "claude-code",
-    "crush",
     "opencode",
-    "ai",
+    "ai-assistant",
     "task-automation",
-    "batch-execution"
+    "batch-execution",
+    "git-checkpoint",
+    "ai-coding",
+    "task-runner"
   ],
-  "author": "",
+  "author": "Stefano De Cillis",
   "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/stefanodecillis/oki-task.git"
+  },
+  "bugs": {
+    "url": "https://github.com/stefanodecillis/oki-task/issues"
+  },
+  "homepage": "https://github.com/stefanodecillis/oki-task#readme",
   "engines": {
     "node": ">=22"
   },

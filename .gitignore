@@ -3,6 +3,7 @@ dist/
 *.log
 .DS_Store
 .oki-task/
+.planning/
 
 # Sample project
 sample-project/node_modules/
