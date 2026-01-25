@@ -1,6 +1,7 @@
 import chalk from "chalk";
 import { getInstallConfig } from "./prompts.js";
 import { install } from "../installer/index.js";
+import { VERSION } from "../version.js";
 
 export interface InstallOptions {
   global?: boolean;
@@ -10,7 +11,7 @@ export interface InstallOptions {
 }
 
 export async function installCommand(options: InstallOptions): Promise<void> {
-  console.log(chalk.bold("\noki-task installer v0.1.0\n"));
+  console.log(chalk.bold(`\noki-task installer v${VERSION}\n`));
 
   // Get install configuration (interactive or from flags)
   const config = await getInstallConfig(options);

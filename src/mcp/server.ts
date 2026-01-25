@@ -11,10 +11,11 @@ import {
   failTaskTool,
   skipTaskTool,
 } from "./tools/index.js";
+import { VERSION } from "../version.js";
 
 const server = new McpServer({
   name: "oki-task",
-  version: "0.1.0",
+  version: VERSION,
 });
 
 // Register list_tasks tool
@@ -134,7 +135,7 @@ server.tool(testTool.name, testTool.description, async () => testTool.handler({}
 async function main() {
   const transport = new StdioServerTransport();
   await server.connect(transport);
-  console.error("oki-task MCP Server v0.1.0 running");
+  console.error(`oki-task MCP Server v${VERSION} running`);
 }
 
 main().catch((error) => {

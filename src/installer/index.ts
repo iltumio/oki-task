@@ -43,7 +43,7 @@ export async function install(config: InstallConfig): Promise<boolean> {
     console.log(chalk.dim(`    ${cmdResult.path}`));
 
     // Configure MCP
-    const mcpResult = await configureMcp(platform);
+    const mcpResult = await configureMcp(platform, config.scope);
     console.log(chalk.green(`  ✓ Configured MCP server for ${name}`));
     console.log(chalk.dim(`    ${mcpResult.path}`));
 
@@ -52,9 +52,16 @@ export async function install(config: InstallConfig): Promise<boolean> {
 
   // Success message
   console.log(chalk.bold.green("Done!"));
-  console.log(
-    chalk.dim(`Run ${chalk.cyan("/oki-task")} in Claude Code or opencode.\n`)
-  );
+  
+  if (config.scope === "global") {
+    console.log(chalk.dim(`\nMake sure oki-task is installed globally:`));
+    console.log(chalk.cyan(`  npm install -g oki-task\n`));
+  } else {
+    console.log(chalk.dim(`\nMake sure oki-task is in your project dependencies:`));
+    console.log(chalk.cyan(`  npm install --save-dev oki-task\n`));
+  }
+  
+  console.log(chalk.dim(`Then restart your editor and run ${chalk.cyan("/oki-task test")}\n`));
 
   return true;
 }

@@ -1,6 +1,6 @@
 {
   "name": "oki-task",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Batch task executor for AI coding assistants with git checkpoints, context sharing, and persistent clarifications",
   "type": "module",
   "main": "./dist/index.js",
