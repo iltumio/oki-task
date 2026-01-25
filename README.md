@@ -20,14 +20,18 @@
 
 ## Why oki-task?
 
-AI coding assistants are powerful but struggle with multi-step projects:
+**Just drop a list of tasks and let your AI handle it.**
+
+No babysitting. No copy-pasting one task at a time. Write your tasks, point your AI assistant at them, and walk away.
+
+But AI coding assistants struggle with multi-step projects:
 
 - **Context loss** across conversations resets progress
 - **No rollback** when tasks fail mid-execution
 - **Ambiguous tasks** lead to incorrect implementations
 - **No progress visibility** on large task lists
 
-**oki-task** solves all of this.
+**oki-task** solves all of this — letting AI work autonomously through your entire task list.
 
 ---
 
