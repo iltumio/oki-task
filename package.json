@@ -23,7 +23,11 @@
     "mcp:dev": "tsx src/mcp/server.ts",
     "prepublishOnly": "npm run build && npm run test",
     "preversion": "npm run build && npm run test",
-    "postversion": "git push && git push --tags"
+    "postversion": "git push && git push --tags",
+    "release": "npm version patch && npm publish",
+    "release:patch": "npm version patch && npm publish",
+    "release:minor": "npm version minor && npm publish",
+    "release:major": "npm version major && npm publish"
   },
   "keywords": [
     "mcp",
