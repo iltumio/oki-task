@@ -1,6 +1,6 @@
 import { z } from "zod";
 import { loadState, saveState } from "../../tasks/index.js";
-import { discardCheckpoint } from "../../git/index.js";
+import { detectVcs } from "../../vcs/index.js";
 
 export const completeTaskSchema = z.object({
   taskId: z.string().describe("ID of the task to mark as completed"),
@@ -88,8 +88,11 @@ export const completeTaskTool = {
       }
 
       // Discard checkpoint (we're keeping the changes since task succeeded)
-      if (state.checkpoint?.taskId === input.taskId) {
-        await discardCheckpoint(input.taskId);
+      if (state.checkpoint) {
+        const vcs = await detectVcs();
+        if (vcs) {
+          await vcs.discardCheckpoint(state.checkpoint, process.cwd());
+        }
         state.checkpoint = undefined;
       }
 
