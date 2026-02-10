@@ -1,6 +1,7 @@
 export interface VcsCheckpoint {
   vcs: "git" | "jj";
   ref: string;
+  taskId: string;
   hadChanges: boolean;
   createdAt: string;
 }

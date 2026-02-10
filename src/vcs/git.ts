@@ -61,11 +61,16 @@ export const gitProvider: VcsProvider = {
             break;
           }
         }
+      } else {
+        console.warn(
+          `[git] Stash lookup failed or stash not found for "${stashMessage}" in ${cwd}; defaulting to ${ref} which may be inaccurate`
+        );
       }
 
       return {
         vcs: "git",
         ref,
+        taskId,
         hadChanges: true,
         createdAt: new Date().toISOString(),
       };
@@ -74,6 +79,7 @@ export const gitProvider: VcsProvider = {
     return {
       vcs: "git",
       ref: "none",
+      taskId,
       hadChanges: false,
       createdAt: new Date().toISOString(),
     };
@@ -96,12 +102,16 @@ export const gitProvider: VcsProvider = {
       return { success: false, message: "Failed to list stashes" };
     }
 
-    // Find the stash with our prefix
+    // Find the stash matching this task's checkpoint
+    const stashMessage = `${STASH_PREFIX}:${checkpoint.taskId}`;
     let actualRef: string | null = null;
     const lines = listResult.stdout.trim().split("\n");
-    for (let i = 0; i < lines.length; i++) {
-      if (lines[i].includes(STASH_PREFIX)) {
-        actualRef = `stash@{${i}}`;
+    for (const line of lines) {
+      if (line.includes(stashMessage)) {
+        const match = line.match(/^(stash@\{\d+\})/);
+        if (match) {
+          actualRef = match[1];
+        }
         break;
       }
     }
@@ -145,10 +155,13 @@ export const gitProvider: VcsProvider = {
     const listResult = await git("stash list", cwd);
     if (!listResult) return true;
 
+    const stashMessage = `${STASH_PREFIX}:${checkpoint.taskId}`;
     const lines = listResult.stdout.trim().split("\n");
-    for (let i = 0; i < lines.length; i++) {
-      if (lines[i].includes(STASH_PREFIX)) {
-        const result = await git(`stash drop stash@{${i}}`, cwd);
+    for (const line of lines) {
+      if (line.includes(stashMessage)) {
+        const match = line.match(/^(stash@\{\d+\})/);
+        if (!match) continue;
+        const result = await git(`stash drop ${match[1]}`, cwd);
         return result !== null;
       }
     }

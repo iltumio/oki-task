@@ -1,15 +1,15 @@
-import { exec } from "child_process";
+import { execFile } from "child_process";
 import { promisify } from "util";
 import type { VcsCheckpoint, VcsProvider } from "./types.js";
 
-const execAsync = promisify(exec);
+const execFileAsync = promisify(execFile);
 
 async function jj(
-  command: string,
+  args: string[],
   cwd: string
 ): Promise<{ stdout: string; stderr: string } | null> {
   try {
-    return await execAsync(`jj ${command}`, { cwd });
+    return await execFileAsync("jj", args, { cwd });
   } catch {
     return null;
   }
@@ -19,22 +19,22 @@ export const jjProvider: VcsProvider = {
   name: "jj",
 
   async isRepo(cwd: string): Promise<boolean> {
-    const result = await jj("root", cwd);
+    const result = await jj(["root"], cwd);
     return result !== null;
   },
 
   async hasUncommittedChanges(cwd: string): Promise<boolean> {
-    const result = await jj("status", cwd);
+    const result = await jj(["status"], cwd);
     if (!result) return false;
     return result.stdout.trim().length > 0;
   },
 
   async createCheckpoint(
-    _taskId: string,
+    taskId: string,
     cwd: string
   ): Promise<VcsCheckpoint | null> {
     const result = await jj(
-      "op log --no-graph --limit 1 -T operation_id",
+      ["op", "log", "--no-graph", "--limit", "1", "-T", "operation_id"],
       cwd
     );
 
@@ -52,6 +52,7 @@ export const jjProvider: VcsProvider = {
     return {
       vcs: "jj",
       ref: operationId,
+      taskId,
       hadChanges: true,
       createdAt: new Date().toISOString(),
     };
@@ -61,7 +62,7 @@ export const jjProvider: VcsProvider = {
     checkpoint: VcsCheckpoint,
     cwd: string
   ): Promise<{ success: boolean; message: string }> {
-    const result = await jj(`op restore ${checkpoint.ref}`, cwd);
+    const result = await jj(["op", "restore", checkpoint.ref], cwd);
 
     if (!result) {
       return {

@@ -1,6 +1,6 @@
 import { z } from "zod";
 import { loadState, saveState } from "../../tasks/index.js";
-import { detectVcs } from "../../vcs/index.js";
+import { detectVcs, gitProvider, jjProvider } from "../../vcs/index.js";
 
 export const failTaskSchema = z.object({
   taskId: z.string().describe("ID of the task that failed"),
@@ -104,7 +104,11 @@ export const failTaskTool = {
       const shouldRollback = input.rollback ?? true;
       if (shouldRollback && state.checkpoint) {
         rollbackInfo.attempted = true;
-        const vcs = await detectVcs();
+        const vcs = state.checkpoint.vcs === "git"
+          ? gitProvider
+          : state.checkpoint.vcs === "jj"
+            ? jjProvider
+            : await detectVcs();
 
         if (vcs) {
           const result = await vcs.restoreCheckpoint(state.checkpoint, process.cwd());
